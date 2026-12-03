@@ -692,7 +692,7 @@ function mkAudio(ac){const sr=ac.sampleRate,mst=ac.createGain(),cmp=ac.createDyn
    g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(vol,tt+d*.25);g.gain.linearRampToValueAtTime(0,tt+d);tt+=d+(k==0?.05+rng()*.09:k==1?.014:.16)}
   o.start(t);o.stop(tt+.05)};
  let nb=1.2;
- return{ac,fade:(t,d)=>{vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.15,t+d)},out:(t,d)=>{vol.gain.setValueAtTime(.15,t);vol.gain.linearRampToValueAtTime(0,t+d)},vol:x=>vol.gain.setTargetAtTime(x,ac.currentTime,.05),
+ return{ac,fade:(t,d)=>{vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.1,t+d)},out:(t,d)=>{vol.gain.setValueAtTime(.1,t);vol.gain.linearRampToValueAtTime(0,t+d)},vol:x=>vol.gain.setTargetAtTime(x,ac.currentTime,.05),
   birds:(t0,t1)=>{while(nb<t1){const k=rng()<.45?0:rng()<.6?1:2;if(nb>=t0)bird(nb,k,rng()*1.6-.8,(k==2?.09:.06)*(.4+rng()));nb+=1.2+rng()*4.8}},
   set:(t,sp,pr,pan)=>{const s=clamp((sp-12)/34,0,1),T=(p,v,c)=>p.setTargetAtTime(v,t,c||.35);T(gLo.gain,.05+.12*s);T(gMid.gain,.11+.3*s);T(bp.frequency,430+760*s);T(gHi.gain,.012+.07*s);
    T(gF.gain,.04+.75*pr,.25);T(fl.frequency,800+2900*pr,.25);T(pn.pan,pan,.2)}}}
