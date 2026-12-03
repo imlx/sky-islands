@@ -692,7 +692,7 @@ function mkAudio(ac){const sr=ac.sampleRate,mst=ac.createGain(),cmp=ac.createDyn
    g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(vol,tt+d*.25);g.gain.linearRampToValueAtTime(0,tt+d);tt+=d+(k==0?.05+rng()*.09:k==1?.014:.16)}
   o.start(t);o.stop(tt+.05)};
  let nb=1.2;
- return{ac,fade:(t,d)=>{vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.5,t+d)},out:(t,d)=>{vol.gain.setValueAtTime(.5,t);vol.gain.linearRampToValueAtTime(0,t+d)},
+ return{ac,fade:(t,d)=>{vol.gain.setValueAtTime(0,t);vol.gain.linearRampToValueAtTime(.5,t+d)},out:(t,d)=>{vol.gain.setValueAtTime(.5,t);vol.gain.linearRampToValueAtTime(0,t+d)},vol:x=>vol.gain.setTargetAtTime(x,ac.currentTime,.05),
   birds:(t0,t1)=>{while(nb<t1){const k=rng()<.45?0:rng()<.6?1:2;if(nb>=t0)bird(nb,k,rng()*1.6-.8,(k==2?.09:.06)*(.4+rng()));nb+=1.2+rng()*4.8}},
   set:(t,sp,pr,pan)=>{const s=clamp((sp-12)/34,0,1),T=(p,v,c)=>p.setTargetAtTime(v,t,c||.35);T(gLo.gain,.05+.12*s);T(gMid.gain,.11+.3*s);T(bp.frequency,430+760*s);T(gHi.gain,.012+.07*s);
    T(gF.gain,.04+.75*pr,.25);T(fl.frequency,800+2900*pr,.25);T(pn.pan,pan,.2)}}}
@@ -720,6 +720,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  ema+=(dt*1000-ema)*.08;if(ema>21&&ql>0&&!Q.has('q')){if(++slow>(ema>34?20:80)){ql--;slow=0;ema=16;resize()}}else slow=0}
 SI.S=S;SI.S2=S2;SI.F=FALLS;SI.cot=uCot.value;SI.I=ISL;SI.SH=SHT;SI.keys=keys;SI.FP=FP;SI.step=(dt,n=1)=>{for(let i=0;i<n;i++)step(dt)};SI.click=start;
 SI.info=()=>({calls:R.info.render.calls,tris:R.info.render.triangles,W,H,ql,time,mode,lock,blades:GR.P.length/4,leaves:LF.P.length/3,parts:PT.A.length/3,g:cam.position.toArray(),b:BD[0].p.toArray(),bv:BD[0].v.toArray()});
+SI.vol=x=>{AU&&AU.vol(x)};SI.build='1203-vol3';console.log('[凌霄视界] build 1203-vol3 · 控制台输入 SI.vol(0~1) 实时调音量');
 SI.wav=async()=>{const sr=48000,oc=new OfflineAudioContext(2,sr*time|0,sr),a=mkAudio(oc);a.fade(0,2.5);for(const l of LOG)a.set(l[0],l[1],l[2],l[3]);a.birds(0,time);a.out(time-2.2,2.1);
  const b=await oc.startRendering(),n=b.length,L=b.getChannelData(0),Rr=b.getChannelData(1),dv=new DataView(new ArrayBuffer(44+n*4)),ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
  ws(0,'RIFF');dv.setUint32(4,36+n*4,true);ws(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*4,true);
